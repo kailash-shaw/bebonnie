@@ -262,11 +262,13 @@
                         <div class="sec-content">
                             <ul>
                                 <li class="sub-title">BEAUTY</li>
-                                <li class="title">Do even more for your skin<br> in less steps than ever</li>
-                                <li class="paragraph">Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do
-                                    eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
-                                    quis nostrud exercitation</li>
-                                <li class="button"><a href="#">view products</a></li>
+                                <li class="title">Let your skin dazzle with beauty</li>
+                                <li class="paragraph">Be Bonnie skin products help you get the freshness and the dazzle
+                                    that sets you apart in the daily walks of beauty. With the lustre of gold you will
+                                    stand bold with the aura of confidence.</li>
+                                <li class="button"><a
+                                        href="{{ url('products/conditioner') }}?c=MHJFMkozT0UwQ3Btdm5jWUdhaTlFdz09">view
+                                        products</a></li>
                             </ul>
                         </div>
                     </div>
@@ -451,6 +453,8 @@
 
 
     @include('bebonnie.layouts.footerJs')
+
+
 </body>
 
 </html>

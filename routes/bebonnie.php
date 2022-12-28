@@ -19,6 +19,8 @@ Route::controller(\App\Http\Controllers\BebonnieController::class)->group(functi
     Route::get('home', 'index')->name('home');
     Route::get('products/{catName?}', 'product')->name('product');
     Route::get('product-detail/{prodName?}', 'productDetail')->name('productDetail');
+    Route::get('product-auto-search', 'productAutoSearch')->name('productAutoSearch');
+    Route::get('product-search-list', 'productSearchList')->name('productSearchList');
 
 
     Route::match(['get', 'post'], 'login', 'login')->name('login')->middleware('guest');
@@ -36,4 +38,6 @@ Route::controller(\App\Http\Controllers\BebonnieController::class)->group(functi
         Route::get('order-success', 'orderSuccess')->name('orderSuccess');
         Route::get('logout', 'logout')->name('logout');
     });
+
+    Route::get('{cms}', 'cmsPage')->name('cmsPage');
 });

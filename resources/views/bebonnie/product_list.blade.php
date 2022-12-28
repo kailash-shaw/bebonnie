@@ -72,8 +72,8 @@
                                 <fieldset class="filter-price">
 
                                     <div class="price-field">
-                                        <input class="price_range" type="range" min="0" max="{{ $min_price }}"
-                                            value="{{ $min_price }}" id="lower">
+                                        <input class="price_range" type="range" min="0" max="{{ $max_price }}" value="0"
+                                            id="lower">
                                         <input class="price_range" type="range" min="{{ $min_price }}"
                                             max="{{ $max_price }}" value="{{ $max_price }}" id="upper">
                                     </div>

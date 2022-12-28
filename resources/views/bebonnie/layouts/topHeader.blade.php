@@ -44,9 +44,9 @@
                      <div class="col-sm-8 col-xl-8">
                          <div class="sec-search">
                              <div class="search desktop-search">
-                                 <form name action="" method="">
-                                     <input type="text" class="form-control"
-                                         placeholder="Search products, categories by keywords">
+                                 <form action="{{ route('productSearchList') }}" method="get">
+                                     <input type="text" class="form-control" name="c"
+                                         placeholder="Search products, categories by keywords" id="autoSearch">
                                      <button class="btn btn-primary"><i class="fa fa-search"></i></button>
                                  </form>
                              </div>

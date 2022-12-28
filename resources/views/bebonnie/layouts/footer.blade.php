@@ -6,11 +6,11 @@
                        <h5 class="title block-title heading">Quick Links</h5>
                        <div class="ftr-block-content">
                            <ul class="link">
-                               <li class="item"><a href="#">About</a></li>
-                               <li class="item"><a href="#">About us</a></li>
-                               <li class="item"><a href="#">Services</a></li>
-                               <li class="item"><a href="#">Contact</a></li>
-                               <li class="item"><a href="#">Career</a></li>
+                               <li class="item"><a href="{{ url('about') }}">About</a></li>
+                               <li class="item"><a href="{{ url('about-us') }}">About us</a></li>
+                               <li class="item"><a href="{{ url('services') }}">Services</a></li>
+                               <li class="item"><a href="{{ url('contact-us') }}">Contact</a></li>
+                               <li class="item"><a href="{{ url('career') }}">Career</a></li>
                            </ul>
                        </div>
                    </div>
@@ -69,10 +69,10 @@
                        <h5 class="title block-title heading">Important</h5>
                        <div class="ftr-block-content">
                            <ul class="link">
-                               <li class="item"><a href="#">Privacy Policy</a></li>
-                               <li class="item"><a href="#">Terms & Conditions</a></li>
-                               <li class="item"><a href="#">Return Policy</a></li>
-                               <li class="item"><a href="#">Faq</a></li>
+                               <li class="item"><a href="{{ url('privacy-policy') }}">Privacy Policy</a></li>
+                               <li class="item"><a href="{{ url('terms-conditions') }}">Terms & Conditions</a></li>
+                               <li class="item"><a href="{{ url('return-policy') }}">Return Policy</a></li>
+                               <li class="item"><a href="{{ url('faq') }}">Faq</a></li>
                            </ul>
                        </div>
                    </div>
@@ -92,6 +92,6 @@
 
            </div>
        </div>
-       <p class="copyright">© {{ date('Y') }} {{ $siteSetting->site_name }}. Powered by Bebonnie Products.</p>
+       <p class="copyright">© {{ date('Y') }} {{ $siteSetting->site_name }}.Powered by Bebonnie Products.</p>
    </section>
    <a id="backto-top" class="show"><i class="fa fa-arrow-up" aria-hidden="true"></i></a>

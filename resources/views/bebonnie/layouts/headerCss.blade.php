@@ -11,3 +11,10 @@
   <link rel="stylesheet" href="{{ asset('public/bebonnie') }}/css/responsive.css">
 
   <link rel="stylesheet" href="{{ asset('public/bebonnie') }}/css/custome.css">
+  <link rel="stylesheet" href="//code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+  <style>
+      .ui-autocomplete-loading {
+          background: white url("images/ui-anim_basic_16x16.gif") right center no-repeat;
+      }
+
+  </style>

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Banner;
 use App\Models\Cart;
 use App\Models\Category;
+use App\Models\Cms;
 use App\Models\Order;
 use App\Models\OrderProduct;
 use App\Models\Product;
@@ -14,7 +15,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Auth;
-
+use DB;
+use Illuminate\Support\Facades\View;
 
 class BebonnieController extends Controller
 {
@@ -96,11 +98,9 @@ class BebonnieController extends Controller
         $this->data['max_price'] = Product::where('category_id',  $category_id)->where('status', '1')->max('price');
 
 
-
-
-
         return view('bebonnie.product_list', $this->data);
     }
+
 
 
     public function productDetail($prodName = null)
@@ -116,6 +116,74 @@ class BebonnieController extends Controller
 
         return view('bebonnie.product_details', $this->data);
     }
+
+
+
+    public function productAutoSearch()
+    {
+        $term = $this->request->input('term');
+        $productList = DB::table('products')
+            ->leftJoin('categories', 'categories.id', '=', 'products.category_id')
+            ->where('products.title', 'LIKE', '%' . $term . '%')
+            ->orWhere('categories.title', 'LIKE', '%' . $term . '%')
+            ->orWhere('categories.heading', 'LIKE', '%' . $term . '%')
+            ->where('products.status', '1')
+            ->select('products.id as id', 'products.title as label', 'products.title as value')
+            ->get()->toArray();
+        return response()->json($productList);
+    }
+
+
+
+
+    public function productSearchList($catName = null)
+    {
+        $product_name = $this->request->input('p');
+        $this->data['title'] =  $product_name;
+        $this->data['categoryList'] = Category::with(['getProductList' => function ($q) {
+            $q->where('products.status', '1');
+        }])->where('status', '1')->get();
+
+        $productList = Product::where('products.title', 'LIKE', '%' . $product_name . '%')->where('status', '1');
+        if ($this->request->has('sort')) {
+            $sort = $this->request->input('sort');
+            if ($sort != '') {
+                if ($sort == 'featured') {
+                    $productList->where('is_featured', true);
+                } elseif ($sort == 'name_asc') {
+                    $productList->orderBy('title', 'asc');
+                } elseif ($sort == 'name_desc') {
+                    $productList->orderBy('title', 'desc');
+                } elseif ($sort == 'price_asc') {
+                    $productList->orderBy('price', 'asc');
+                } elseif ($sort == 'price_desc') {
+                    $productList->orderBy('price', 'desc');
+                }
+            }
+        }
+        if ($this->request->has('price_range_min') && $this->request->has('price_range_max')) {
+            $price_range_min = $this->request->input('price_range_min');
+            $price_range_max = $this->request->input('price_range_max');
+            if ($price_range_min != '' && $price_range_max != '') {
+                $productList->whereBetween('price', [$price_range_min,  $price_range_max]);
+            }
+        }
+
+
+
+        $productList = $productList->get();
+        $this->data['productList'] = $productList;
+        $this->request->session()->forget('activeMenu');
+
+        $this->data['min_price'] = Product::where('products.title', 'LIKE', '%' . $product_name . '%')->where('status', '1')->min('price');
+        $this->data['max_price'] = Product::where('products.title', 'LIKE', '%' . $product_name . '%')->where('status', '1')->max('price');
+
+
+        return view('bebonnie.product_search_list', $this->data);
+    }
+
+
+
 
 
     public function addToCart()
@@ -352,6 +420,17 @@ class BebonnieController extends Controller
             ]);
         }
         return view('bebonnie.register', $this->data);
+    }
+
+
+    public function cmsPage($slug)
+    {
+        $this->data['cms'] = Cms::where('slug', $slug)->first();
+        if (!$this->data['cms']) {
+            View::share('category', $this->data['category']);
+            return abort(404, 'Page not Found.');
+        }
+        return view('bebonnie.cms', $this->data);
     }
 
 
